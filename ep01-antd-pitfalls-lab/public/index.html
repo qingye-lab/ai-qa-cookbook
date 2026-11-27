@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AntD 后台 UI 自动化踩坑靶场</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>订单管理台 · UI 自动化踩坑靶场</h1>
+      <p class="subtitle">
+        复现企业后台 6 类高频坑：隐藏测量行、残留旧弹窗、残留异步下拉（1024/11024）、3 秒 Toast、短暂防重禁用与 409 锁、SPA 无 URL 切换
+      </p>
+    </header>
+
+    <main class="container">
+      <div class="toolbar">
+        <button id="btn-create" class="ant-btn ant-btn-primary" type="button">新建订单</button>
+        <button id="btn-refresh" class="ant-btn" type="button">刷新列表</button>
+        <span id="view-indicator" class="badge">当前视图：列表态（URL 不会随编辑弹窗变化）</span>
+      </div>
+
+      <div class="ant-table-wrapper">
+        <table class="ant-table">
+          <thead>
+            <tr>
+              <th>订单号</th>
+              <th>客户</th>
+              <th>发货仓库</th>
+              <th>金额</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <!-- 陷阱 1：AntD 固定列/滚动表常见的隐藏占位测量行 -->
+            <tr aria-hidden="true" class="ant-table-measure-row" style="height: 0; font-size: 0">
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- 陷阱 4：3 秒自动销毁的 Toast 容器 -->
+    <div id="toast-root" class="ant-message" aria-live="polite"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
