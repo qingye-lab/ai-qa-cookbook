@@ -19,3 +19,6 @@ jobs:
       - name: Test ep01-antd-pitfalls-lab
         working-directory: ep01-antd-pitfalls-lab
         run: node --test
+      - name: Typecheck ep02-playwright-ci-starter
+        working-directory: ep02-playwright-ci-starter
+        run: npm ci && npm run typecheck

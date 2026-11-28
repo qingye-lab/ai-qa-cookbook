@@ -1,0 +1,17 @@
+{
+  "name": "ep02-playwright-ci-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript starter with strict POM separation, data-test locators, and GitHub Actions CI.",
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "test:ui": "playwright test --ui",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.8.0"
+  }
+}
