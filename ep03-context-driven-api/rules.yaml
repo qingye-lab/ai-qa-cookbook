@@ -1,0 +1,21 @@
+# Order status transition matrix (machine-readable business rules)
+# Valid transitions return 200.
+# Invalid transitions with an allowed PATCH enum value return 409.
+# Invalid target status values (e.g. PENDING, REFUNDED) return 400.
+
+transitions:
+  PENDING:
+    allow: [PAID, CANCELLED]
+    deny: [SHIPPED, DELIVERED]
+  PAID:
+    allow: [SHIPPED, CANCELLED]
+    deny: [PAID, DELIVERED]
+  SHIPPED:
+    allow: [DELIVERED]
+    deny: [PAID, SHIPPED, CANCELLED]
+  DELIVERED:
+    allow: []
+    deny: [PAID, SHIPPED, DELIVERED, CANCELLED]
+  CANCELLED:
+    allow: []
+    deny: [PAID, SHIPPED, DELIVERED, CANCELLED]

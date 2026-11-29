@@ -22,3 +22,14 @@ jobs:
       - name: Typecheck ep02-playwright-ci-starter
         working-directory: ep02-playwright-ci-starter
         run: npm ci && npm run typecheck
+
+  python-demos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test ep03-context-driven-api
+        working-directory: ep03-context-driven-api
+        run: python3 -m unittest test_context_diff.py -v
