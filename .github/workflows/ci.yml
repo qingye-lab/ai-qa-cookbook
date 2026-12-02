@@ -25,6 +25,9 @@ jobs:
       - name: Test ep04-mcp-write-guardrails
         working-directory: ep04-mcp-write-guardrails
         run: node --test
+      - name: Test ep05-run-ledger-and-skills
+        working-directory: ep05-run-ledger-and-skills
+        run: node --test
 
   python-demos:
     runs-on: ubuntu-latest
