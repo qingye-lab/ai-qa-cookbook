@@ -28,6 +28,9 @@ jobs:
       - name: Test ep05-run-ledger-and-skills
         working-directory: ep05-run-ledger-and-skills
         run: node --test
+      - name: Test ep06-agent-eval-mini
+        working-directory: ep06-agent-eval-mini
+        run: node --test
 
   python-demos:
     runs-on: ubuntu-latest
